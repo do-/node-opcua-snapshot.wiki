@@ -20,6 +20,10 @@ npm install opcua-snapshot
 ## Taking a Snapshot from an Existing Server
 
 ```js
+const fs            = require ('node:fs')
+const {OPCUAClient} = require ('node-opcua')
+const {Dumper}      = require ('opcua-snapshot')
+
 async function dump (filePath, endpointUrl, rootNode) {
 
     const client = OPCUAClient.create ({endpointMustExist: false})
