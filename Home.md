@@ -78,9 +78,9 @@ async function run (fn, port) {
 
     const loader = new Loader (server)
 
-    loader.on ('var', varNode => { // this will adjust every variable upon creation
-        if (!varNode.historizing) return
-        varNode.accessLevel = 4
+    loader.on ('var', varNode => {         // adjust variables upon creation
+        if (!varNode.historizing) return   // only historical ones (in this example)
+        varNode.accessLevel = 4            // HistoryRead only
         loader.setValues (varNode, values, dates)
     })
     
