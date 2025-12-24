@@ -74,21 +74,21 @@ async function run (fn, port) {
 
     const server = new OPCUAServer ({endpoints: [{port}]})
 
-    await server.initialize ()
+    await server.initialize ()                      // prior to creating the Loader
 
     const loader = new Loader (server)
 
-    loader.on ('var', varNode => {                // adjust variables upon creation
-        if (!varNode.historizing) return          // for historical ones (in this example)...
-        varNode.accessLevel = 4                   // ... only allow HistoryRead
-        loader.setValues (varNode, values, dates) // ... and set the generated values
+    loader.on ('var', varNode => {                  // will adjust variables upon creation:
+        if (!varNode.historizing) return            // for historical ones (in this example)...
+        varNode.accessLevel = 4                     // ... only allow HistoryRead
+        loader.setValues (varNode, values, dates)   // ... and set the generated values
     })
     
-    loader.load (JSON.parse (fs.readFileSync (fn)))
+    loader.load (JSON.parse (fs.readFileSync (fn))) // actually load the configuration
 
     await server.start ()
 
-    loader.setValue ('ns=2;s=GIUSController.ActiveChannel', 'TELEPATHY') // at run time
+    loader.setValue ('ns=1;s=MyObj.MyProp', '1234') // at run time
 
 }
 ```
