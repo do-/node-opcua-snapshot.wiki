@@ -78,10 +78,10 @@ async function run (fn, port) {
 
     const loader = new Loader (server)
 
-    loader.on ('var', varNode => {         // adjust variables upon creation
-        if (!varNode.historizing) return   // only historical ones (in this example)
-        varNode.accessLevel = 4            // HistoryRead only
-        loader.setValues (varNode, values, dates)
+    loader.on ('var', varNode => {                // adjust variables upon creation
+        if (!varNode.historizing) return          // for historical ones (in this example)...
+        varNode.accessLevel = 4                   // ... only allow HistoryRead
+        loader.setValues (varNode, values, dates) // ... and set the generated values
     })
     
     loader.load (JSON.parse (fs.readFileSync (fn)))
