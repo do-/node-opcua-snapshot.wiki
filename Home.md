@@ -62,8 +62,8 @@ const fs            = require ('node:fs')
 const {OPCUAServer} = require ('node-opcua')
 const {Loader}      = require ('opcua-snapshot')
 
+// mock history data
 const MS_IN_DAY     = 1000 * 60 * 60 * 24
-
 const values = [0.0], dates = [(new Date (new Date ().toJSON ().substring (0, 10) + 'T00:00:00')).getTime ()]
 for (let i = 0; i < 10; i ++) {
     values.push (values [i] + Math.random ())
@@ -78,14 +78,10 @@ async function run (fn, port) {
 
     const loader = new Loader (server)
 
-    loader.on ('var', varNode => {
-
+    loader.on ('var', varNode => { // this will adjust every variable added
         if (!varNode.historizing) return
-
         varNode.accessLevel = 4
-
         loader.setValues (varNode, values, dates)
-
     })
     
     loader.load (JSON.parse (fs.readFileSync (fn)))
