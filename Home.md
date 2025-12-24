@@ -78,7 +78,7 @@ async function run (fn, port) {
 
     const loader = new Loader (server)
 
-    loader.on ('var', varNode => { // this will adjust every variable added
+    loader.on ('var', varNode => { // this will adjust every variable upon creation
         if (!varNode.historizing) return
         varNode.accessLevel = 4
         loader.setValues (varNode, values, dates)
@@ -88,7 +88,7 @@ async function run (fn, port) {
 
     await server.start ()
 
-    loader.setValue ('ns=2;s=GIUSController.ActiveChannel', 'TELEPATHY')
+    loader.setValue ('ns=2;s=GIUSController.ActiveChannel', 'TELEPATHY') // at run time
 
 }
 ```
