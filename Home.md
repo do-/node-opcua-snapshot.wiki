@@ -15,5 +15,9 @@ The library acts as a configuration management layer on top of the [node-opcua](
  npm install opcua-snapshot
 
 # Usage
+## Taking a Snapshot from an Existing Server
+## Using a Saved Snapshot to run a New Existing Server
+
+# See Also
 
 More documentaion available at https://deepwiki.com/do-/node-opcua-snapshot
