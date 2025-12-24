@@ -9,3 +9,5 @@ The library acts as a configuration management layer on top of the [node-opcua](
 * Version-controlling OPC UA server structures
 * Cloning servers across different environments
 * Building mock servers for offline development
+
+More documentaion available at https://deepwiki.com/do-/node-opcua-snapshot
