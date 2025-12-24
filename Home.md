@@ -11,6 +11,9 @@ The library acts as a configuration management layer on top of the [node-opcua](
 * Building mock servers for offline development
 
 # Installation
+
+ npm install opcua-snapshot
+
 # Usage
 
 More documentaion available at https://deepwiki.com/do-/node-opcua-snapshot
