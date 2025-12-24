@@ -12,7 +12,9 @@ The library acts as a configuration management layer on top of the [node-opcua](
 
 # Installation
 
- npm install opcua-snapshot
+```sh
+npm install opcua-snapshot
+```
 
 # Usage
 ## Taking a Snapshot from an Existing Server
