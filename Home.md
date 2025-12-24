@@ -16,7 +16,7 @@ The library acts as a configuration management layer on top of the [node-opcua](
 
 # Usage
 ## Taking a Snapshot from an Existing Server
-## Using a Saved Snapshot to run a New Existing Server
+## Using a Saved Snapshot to run a New Server
 
 # See Also
 
