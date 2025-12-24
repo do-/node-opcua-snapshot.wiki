@@ -57,6 +57,13 @@ async function dump (filePath, endpointUrl, rootNode) {
 ## Using a Saved Snapshot to run a New Server
 
 ```js
+
+const fs            = require ('node:fs')
+const {OPCUAServer} = require ('node-opcua')
+const {Loader}      = require ('opcua-snapshot')
+
+const MS_IN_DAY     = 1000 * 60 * 60 * 24
+
 async function run (fn, port) {
 
     const server = new OPCUAServer ({endpoints: [{port}]})
@@ -67,7 +74,7 @@ async function run (fn, port) {
 
     {
 
-        const MS_IN_DAY = 1000 * 60 * 60 * 24, values = [0.0], dates = [(new Date (new Date ().toJSON ().substring (0, 10) + 'T00:00:00')).getTime ()]
+        const values = [0.0], dates = [(new Date (new Date ().toJSON ().substring (0, 10) + 'T00:00:00')).getTime ()]
 
         for (let i = 0; i < 10; i ++) {
 
