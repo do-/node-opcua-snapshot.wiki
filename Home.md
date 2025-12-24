@@ -24,7 +24,7 @@ const fs            = require ('node:fs')
 const {OPCUAClient} = require ('node-opcua')
 const {Dumper}      = require ('opcua-snapshot')
 
-async function dump (filePath, endpointUrl, rootNode) {
+async function dump (filePath, endpointUrl, rootNode = {ns: 0, i: 85}) {
 
     const client = OPCUAClient.create ({endpointMustExist: false})
 
