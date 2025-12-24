@@ -64,6 +64,12 @@ const {Loader}      = require ('opcua-snapshot')
 
 const MS_IN_DAY     = 1000 * 60 * 60 * 24
 
+const values = [0.0], dates = [(new Date (new Date ().toJSON ().substring (0, 10) + 'T00:00:00')).getTime ()]
+for (let i = 0; i < 10; i ++) {
+    values.push (values [i] + Math.random ())
+    dates.unshift (dates [0] - MS_IN_DAY)
+}
+
 async function run (fn, port) {
 
     const server = new OPCUAServer ({endpoints: [{port}]})
@@ -72,29 +78,15 @@ async function run (fn, port) {
 
     const loader = new Loader (server)
 
-    {
+    loader.on ('var', varNode => {
 
-        const values = [0.0], dates = [(new Date (new Date ().toJSON ().substring (0, 10) + 'T00:00:00')).getTime ()]
+        if (!varNode.historizing) return
 
-        for (let i = 0; i < 10; i ++) {
+        varNode.accessLevel = 4
 
-            values.push (values [i] + Math.random ())
+        loader.setValues (varNode, values, dates)
 
-            dates.unshift (dates [0] - MS_IN_DAY)
-
-        }
-
-        loader.on ('var', varNode => {
-
-            if (!varNode.historizing) return
-
-            varNode.accessLevel = 4
-
-            loader.setValues (varNode, values, dates)
-
-        })
-
-    }
+    })
     
     loader.load (JSON.parse (fs.readFileSync (fn)))
 
