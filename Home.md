@@ -16,6 +16,38 @@ The library acts as a configuration management layer on top of the [node-opcua](
 
 # Usage
 ## Taking a Snapshot from an Existing Server
+
+```js
+async function dump (filePath, endpointUrl, rootNode) {
+
+    const client = OPCUAClient.create ({endpointMustExist: false})
+
+    try {
+
+        await client.connect (endpointUrl)
+
+        const session = await client.createSession ()
+
+        const dumper = new Dumper (session)
+
+        // dumper.on ('start',   _ => console.log (_))
+        // dumper.on ('warning', _ => console.log (_))
+        // dumper.on ('finish', _  => console.log ('finish'))
+
+        const snapshot = await dumper.dump (rootNode)
+
+        fs.writeFileSync (filePath, JSON.stringify (snapshot, null, 2))
+
+    }
+    finally {
+
+        await client.disconnect ()
+
+    }
+
+}
+```
+
 ## Using a Saved Snapshot to run a New Server
 
 # See Also
