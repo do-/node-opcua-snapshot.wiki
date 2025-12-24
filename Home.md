@@ -50,6 +50,48 @@ async function dump (filePath, endpointUrl, rootNode) {
 
 ## Using a Saved Snapshot to run a New Server
 
+```js
+async function run (fn, port) {
+
+    const server = new OPCUAServer ({endpoints: [{port}]})
+
+    await server.initialize ()
+
+    const loader = new Loader (server)
+
+    {
+
+        const MS_IN_DAY = 1000 * 60 * 60 * 24, values = [0.0], dates = [(new Date (new Date ().toJSON ().substring (0, 10) + 'T00:00:00')).getTime ()]
+
+        for (let i = 0; i < 10; i ++) {
+
+            values.push (values [i] + Math.random ())
+
+            dates.unshift (dates [0] - MS_IN_DAY)
+
+        }
+
+        loader.on ('var', varNode => {
+
+            if (!varNode.historizing) return
+
+            varNode.accessLevel = 4
+
+            loader.setValues (varNode, values, dates)
+
+        })
+
+    }
+    
+    loader.load (JSON.parse (fs.readFileSync (fn)))
+
+    await server.start ()
+
+    loader.setValue ('ns=2;s=GIUSController.ActiveChannel', 'TELEPATHY')
+
+}
+```
+
 # See Also
 
 More documentaion available at https://deepwiki.com/do-/node-opcua-snapshot
