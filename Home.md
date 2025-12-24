@@ -24,7 +24,7 @@ const fs            = require ('node:fs')
 const {OPCUAClient} = require ('node-opcua')
 const {Dumper}      = require ('opcua-snapshot')
 
-async function dump (filePath, endpointUrl, rootNode /*= {ns: 0, i: 85}*/) { // `Objects` by default
+async function dump (filePath, endpointUrl, rootNode) {
 
     const client = OPCUAClient.create ({endpointMustExist: false})
 
@@ -40,7 +40,7 @@ async function dump (filePath, endpointUrl, rootNode /*= {ns: 0, i: 85}*/) { // 
         // dumper.on ('warning', _ => console.log (_))
         // dumper.on ('finish', _  => console.log ('finish'))
 
-        const snapshot = await dumper.dump (rootNode)
+        const snapshot = await dumper.dump (rootNode /* ?? {ns: 0, i: 85}*/) // `Objects` by default
 
         fs.writeFileSync (filePath, JSON.stringify (snapshot, null, 2))
 
